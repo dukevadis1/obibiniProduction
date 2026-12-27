@@ -59,8 +59,8 @@ class GalleryAndInformationPagesTests(TestCase):
         self.assertContains(services_response, 'In development')
         self.assertContains(services_response, 'service-pet-sorting.webp')
         self.assertContains(services_response, 'PET SORTING · REFERENCE IMAGE')
-        self.assertContains(services_response, 'page-video-placeholder')
-        self.assertContains(services_response, 'Choose a video for this page in Admin')
+        self.assertContains(services_response, 'services-video-01.mp4')
+        self.assertNotContains(services_response, 'page-video-placeholder')
 
     def test_services_page_plays_the_video_selected_in_admin(self):
         video = ProductionVideo.objects.create(
@@ -112,27 +112,14 @@ class GalleryAndInformationPagesTests(TestCase):
             self.assertContains(response, f'href="{reverse(route_name)}"')
 
     def test_services_page_uses_one_player_for_selected_video_playlist(self):
-        first_video = ProductionVideo.objects.create(
-            title='Services video 1',
-            video_file='production/videos/services-video-01.mp4',
-            show_on_services_page=True,
-            display_order=4,
-        )
-        second_video = ProductionVideo.objects.create(
-            title='Services video 2',
-            video_file='production/videos/services-video-02.mp4',
-            show_on_services_page=True,
-            display_order=5,
-        )
-
         response = self.client.get(reverse('services'))
         content = response.content.decode()
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(content.count('<video '), 1)
         self.assertEqual(content.count('class="page-video-option"'), 2)
-        self.assertContains(response, first_video.video_file.url)
-        self.assertContains(response, second_video.video_file.url)
+        self.assertContains(response, '/media/production/videos/services-video-01.mp4')
+        self.assertContains(response, '/media/production/videos/services-video-02.mp4')
         self.assertContains(response, 'aria-pressed="true"')
 
     def test_admin_can_select_a_services_page_video(self):
@@ -155,7 +142,10 @@ class GalleryAndInformationPagesTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(ProductionStep.objects.filter(is_active=True).count(), 4)
-        self.assertEqual(ProductionVideo.objects.filter(is_active=True).count(), 3)
+        self.assertEqual(
+            ProductionVideo.objects.filter(is_active=True, show_on_services_page=False).count(),
+            3,
+        )
         self.assertEqual(response.content.decode().count('VIDEO COMING SOON'), 3)
         self.assertContains(response, 'not a claim of current facility operations')
 
