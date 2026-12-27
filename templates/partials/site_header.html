@@ -1,0 +1,33 @@
+{% load static %}
+<header class="site-header">
+  <a class="brand" href="{% url 'home' %}" aria-label="ObibiniNorteye Production home">
+    <span class="brand-logo-wrap">
+      <img class="brand-logo" src="{% static 'images/obibininortey-logo.webp' %}" alt="ObibiniNorteye Production logo">
+      <span class="brand-sparkle brand-sparkle-one" aria-hidden="true">✦</span>
+      <span class="brand-sparkle brand-sparkle-two" aria-hidden="true">✧</span>
+      <span class="brand-sparkle brand-sparkle-three" aria-hidden="true">✦</span>
+    </span>
+    <span class="brand-name">ObibiniNorteye <span>Production</span></span>
+  </a>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'services' %}">Services</a>
+    <a href="{% url 'production' %}">Production</a>
+    <a href="{% url 'project_gallery' %}">Gallery</a>
+    <a href="{% url 'store:catalog' %}">Store</a>
+    <a href="{% url 'home' %}#buyer-proof">PET buyer proof</a>
+    <a href="{% url 'store:contact' %}">Contact</a>
+    <a class="nav-cta basket-link" href="{% url 'store:cart' %}">
+      <svg class="basket-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M4 10h16l-1.5 10h-13L4 10Z"></path>
+        <path d="m8 10 4-6 4 6"></path>
+        <path d="M9 13v4M12 13v4M15 13v4"></path>
+      </svg>
+      <span class="basket-label">Basket</span>
+      <span class="basket-count">{{ cart_count|default:0 }}</span>
+    </a>
+  </nav>
+</header>

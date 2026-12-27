@@ -1,0 +1,59 @@
+{% extends 'store/base.html' %}
+{% block title %}Contact Us — Obibininortey Production{% endblock %}
+{% block description %}Contact Obibininortey Production about PET buyer specifications, services, community partnerships, sponsorship, or the store.{% endblock %}
+{% block content %}
+<section class="contact-hero glass-card">
+  <p class="eyebrow">Contact · Ghana</p>
+  <h1>Good work starts<br>with a <span>conversation.</span></h1>
+  <p>Talk to us about PET buying requirements, local collaboration, sponsorship, skills and future jobs, or products in the store.</p>
+</section>
+
+<section class="contact-details-grid">
+  <article class="contact-detail-card glass-card">
+    <span class="contact-detail-icon" aria-hidden="true">⌖</span>
+    <span class="footer-label">OUR ADDRESS</span>
+    <p>{% if business_contact and business_contact.address %}{{ business_contact.address }}{% else %}Ghana - full business address to be added{% endif %}</p>
+  </article>
+  <article class="contact-detail-card glass-card">
+    <span class="contact-detail-icon" aria-hidden="true">@</span>
+    <span class="footer-label">EMAIL</span>
+    {% if business_contact and business_contact.contact_email %}
+    <a href="mailto:{{ business_contact.contact_email }}">{{ business_contact.contact_email }}</a>
+    {% else %}
+    <p>Business email to be added</p>
+    {% endif %}
+  </article>
+  <article class="contact-detail-card glass-card">
+    <span class="contact-detail-icon" aria-hidden="true">◉</span>
+    <span class="footer-label">WHATSAPP</span>
+    {% if business_contact and business_contact.whatsapp_number %}
+    <a href="https://wa.me/{{ business_contact.whatsapp_number }}" target="_blank" rel="noopener noreferrer">Message our team</a>
+    {% else %}
+    <p>WhatsApp contact to be added</p>
+    {% endif %}
+  </article>
+</section>
+
+<section class="contact-form-layout">
+  <div class="contact-form-intro">
+    <p class="eyebrow">Send us a message</p>
+    <h2>What can we<br>help you explore?</h2>
+    <p>Your message is saved for our team to review. We’ll follow up using the email address you provide.</p>
+    <p class="contact-jobs-note">We’re planning for future skills and job opportunities, but we’re not advertising confirmed vacancies yet.</p>
+    <a class="contact-sponsor-link" href="{% url 'store:sponsor' %}">Interested in supporting the project? <span>Discuss sponsorship ↗</span></a>
+  </div>
+  <form class="contact-form glass-card" method="post">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="form-field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    {% endfor %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <button class="button button-dark" type="submit">Send message <span aria-hidden="true">↗</span></button>
+    <p class="store-terms">Please don’t include passwords, payment details, or other sensitive information.</p>
+  </form>
+</section>
+{% endblock %}

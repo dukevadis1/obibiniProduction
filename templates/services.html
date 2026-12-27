@@ -1,0 +1,47 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}Services — Obibininortey Production{% endblock %}
+{% block description %}Explore Obibininortey Production's developing PET recovery, sorting, and buyer-alignment focus areas in Ghana.{% endblock %}
+{% block content %}
+<section class="story-hero services-hero glass-card">
+  <p class="eyebrow">Services · Ghana</p>
+  <h1 class="services-video-heading">Services video</h1>
+  {% include 'partials/page_video_player.html' with page_videos=services_videos placeholder_video=services_video video_label='SERVICES VIDEO' selector_label='Choose a services video to play' only %}
+  <p>Our initial focus is PET. These focus areas are being developed around buyer requirements; availability and specifications will be confirmed as the work progresses.</p>
+  <span class="development-note"><span></span> EARLY-STAGE · DETAILS SUBJECT TO CONFIRMATION</span>
+</section>
+<figure class="services-photo-panel">
+  <div class="services-photo-frame">
+    <img src="{% static 'images/service-pet-sorting.webp' %}" alt="Workers wearing protective clothing sort recyclable plastic on a conveyor belt." width="662" height="277" loading="lazy">
+    <span class="services-photo-tag">PET SORTING · REFERENCE IMAGE</span>
+  </div>
+  <figcaption>Illustrative recycling scene only — it does not confirm current facility operations or partnerships.</figcaption>
+</figure>
+<section class="services-list">
+  <div class="catalog-heading">
+    <div><p class="eyebrow">Our focus areas</p><h2>What we’re building</h2></div>
+  </div>
+  <div class="service-grid">
+    {% for service in services %}
+    <article class="service-card glass-card">
+      <div class="service-card-top"><span class="service-number">{{ forloop.counter|stringformat:"02d" }}</span><span class="service-stage">{{ service.get_stage_display }}</span></div>
+      <h3>{{ service.title }}</h3>
+      <p class="service-summary">{{ service.summary }}</p>
+      <p>{{ service.description }}</p>
+      <a href="{% url 'home' %}#contact">Discuss this focus area <span aria-hidden="true">↗</span></a>
+    </article>
+    {% empty %}
+    <div class="store-empty glass-card">
+      <span class="store-empty-icon" aria-hidden="true">✳</span>
+      <div><h3>Our service details are being confirmed.</h3><p>We’ll publish specific offerings after verifying buyer requirements, operating scope, and availability.</p></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<section class="service-note glass-card">
+  <p class="eyebrow">No guessed specifications</p>
+  <h2>Every PET stream has its own requirements.</h2>
+  <p>Accepted form, contamination limits, minimum volumes, price basis, deductions, and payment terms must be checked with each buyer before we confirm a service or supply offer.</p>
+  <a class="button button-dark" href="{% url 'home' %}#buyer-proof">See our buyer-proof status <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

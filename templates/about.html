@@ -1,0 +1,52 @@
+{% extends 'store/base.html' %}
+{% block title %}About Us — Obibininortey Production{% endblock %}
+{% block description %}Learn about Obibininortey Production and our Ghana-rooted, buyer-led approach to PET recovery.{% endblock %}
+{% block content %}
+<section class="story-hero about-hero glass-card">
+  <p class="eyebrow">About Obibininortey Production · Ghana</p>
+  {% include 'partials/page_video_player.html' with page_videos=about_videos placeholder_video=about_video video_label='ABOUT VIDEO' selector_label='Choose an About video to play' only %}
+  <h1 class="about-hero-title">A circular future<br>starts <span>close to home.</span></h1>
+  <p>We’re developing a Ghana-rooted recycling business focused initially on PET plastics. Our approach starts by understanding what buyers will actually accept, then aligning collection and sorting to those requirements.</p>
+  <a class="button button-dark" href="{% url 'services' %}">Explore our focus areas <span aria-hidden="true">↗</span></a>
+</section>
+<section class="about-grid">
+  <article class="about-copy">
+    <p class="eyebrow">Our approach</p>
+    <h2>Evidence before assumptions.</h2>
+    <p>Recycling only works when material quality, preparation, and buyer requirements line up. We’re asking about accepted PET form, contamination tolerance, minimum volume, pricing basis, and payment terms before setting a specification.</p>
+    <p>That keeps our plans grounded in real conversations—not guessed prices or unconfirmed promises.</p>
+    <p>Our longer-term ambition is to explore collaboration with Ghana’s local authorities and create accessible local jobs and skills opportunities as the project develops. These are goals, not confirmed partnerships or current job openings.</p>
+  </article>
+  <aside class="about-proof glass-card">
+    <span class="proof-mark" aria-hidden="true">✳</span>
+    <span class="status-label">CURRENT PET BUYER STATUS</span>
+    <strong>No signed offtake yet</strong>
+    <p>Buyer names, accepted forms, prices, and terms remain unconfirmed until verified.</p>
+    <a href="{% url 'home' %}#buyer-proof">View the PET buyer proof annex <span aria-hidden="true">↗</span></a>
+  </aside>
+</section>
+<section class="about-principles">
+  <p class="eyebrow">What guides the work</p>
+  <div class="about-principle-list">
+    <a class="about-principle" href="{% url 'impact_collaborate' %}">
+      <span class="about-principle-number">01</span>
+      <div><h3>Listen first</h3><p>Talk to buyers and understand the specification before scaling a process.</p></div>
+      <span class="about-principle-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="about-principle" href="{% url 'guide_proof' %}">
+      <span class="about-principle-number">02</span>
+      <div><h3>Be clear about proof</h3><p>Separate verbal indications from written requirements and confirmed agreements.</p></div>
+      <span class="about-principle-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="about-principle" href="{% url 'impact_work' %}">
+      <span class="about-principle-number">03</span>
+      <div><h3>Build with people</h3><p>Make recovery practical for the communities and partners involved in the material chain.</p></div>
+      <span class="about-principle-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+<section class="page-cta glass-card">
+  <div><p class="eyebrow">Be part of the next step</p><h2>Have a PET specification to share?</h2><p>We’d like to hear what your operation accepts and how we can align material preparation.</p></div>
+  <a class="button button-dark" href="{% url 'home' %}#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

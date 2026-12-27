@@ -1,0 +1,45 @@
+{% if page_videos %}
+<div class="page-video-player" data-page-video-player>
+  <figure class="page-video-slot">
+    <video data-page-video controls playsinline preload="metadata" aria-label="{{ page_videos.0.title }}" src="{{ page_videos.0.video_file.url }}"{% if page_videos.0.cover_image %} poster="{{ page_videos.0.cover_image.url }}"{% endif %}>
+      Your browser does not support the video player.
+    </video>
+  </figure>
+  <div class="page-video-controls">
+    <p class="page-video-current">
+      <span>SELECTED VIDEO</span>
+      <strong data-page-video-title aria-live="polite">{{ page_videos.0.title }}</strong>
+    </p>
+    {% if page_videos|length > 1 %}
+    <div class="page-video-selector" role="group" aria-label="{{ selector_label }}">
+      {% for video in page_videos %}
+      <button class="page-video-option" type="button" data-page-video-option data-video-src="{{ video.video_file.url }}" data-video-title="{{ video.title }}"{% if video.cover_image %} data-video-poster="{{ video.cover_image.url }}"{% endif %} aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+        <span>{{ forloop.counter|stringformat:"02d" }}</span>{{ video.title }}
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<figure class="page-video-slot">
+  <div class="page-video-placeholder">
+    {% if placeholder_video and placeholder_video.cover_image %}
+    <img class="page-video-poster" src="{{ placeholder_video.cover_image.url }}" alt="" aria-hidden="true">
+    {% endif %}
+    <div class="page-video-placeholder-content">
+      <span class="page-video-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 10 6-10 6V6Z"></path></svg>
+      </span>
+      <p class="page-video-label">{{ video_label }}</p>
+      {% if placeholder_video %}
+      <h2>{{ placeholder_video.title }}</h2>
+      <p>Upload an MP4 or WebM file in Admin to publish this video.</p>
+      {% else %}
+      <h2>Video coming soon</h2>
+      <p>Choose a video for this page in Admin and upload an MP4 or WebM file to feature it here.</p>
+      {% endif %}
+    </div>
+  </div>
+</figure>
+{% endif %}

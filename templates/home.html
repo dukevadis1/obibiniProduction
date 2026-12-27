@@ -1,0 +1,275 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Obibininortey Production is building a practical PET recycling operation around better sorting, clear buyer requirements, and transparent proof.">
+  <title>Obibininortey Production — Make waste worth more</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'site.css' %}?v=25">
+  <script src="{% static 'site.js' %}" defer></script>
+</head>
+<body>
+  {% include 'partials/site_header.html' %}
+
+  <main id="top">
+    <section class="hero-carousel" aria-label="Real recycling photographs from Ghana and Africa">
+      {% if photos %}
+      <img class="carousel-image" src="{{ photos.0.image.url }}" alt="{{ photos.0.alt_text }}" style="object-position: {{ photos.0.focus_x }}% {{ photos.0.focus_y }}%">
+      {% else %}
+      <img class="carousel-image" src="{% static 'scenes/scene-01.svg' %}" alt="Illustration of neighborhood PET collection in Ghana">
+      {% endif %}
+      <div class="carousel-shade"></div>
+      <div class="carousel-glass">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Ghana · Circular futures, built together</p>
+        <h1>Good things<br>come <span>full circle.</span></h1>
+        <p class="carousel-intro">A locally rooted recycling future starts with people, practical recovery, and PET sorted to real buyer needs.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#approach">Explore our approach <span aria-hidden="true">↓</span></a>
+          <a class="carousel-link" href="#buyer-proof">Our PET buyer proof <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="carousel-glass carousel-note">
+        <span class="carousel-note-icon" aria-hidden="true">✳</span>
+        <p><strong>People make the circle.</strong><br>Built for Ghana. Rooted in community.</p>
+      </div>
+      <div class="carousel-caption">
+        <span class="caption-country">GHANA <span>·</span> AFRICAN RECYCLING <span>·</span> REAL PHOTOS</span>
+        <div class="caption-scene" aria-live="polite">
+          <strong id="scene-count">01 / {% if photos %}{{ photos|length }}{% else %}20{% endif %}</strong>
+          <span id="scene-title">{% if photos %}{{ photos.0.title }}{% else %}Neighborhood PET collection{% endif %}</span>
+        </div>
+        <span class="caption-credit" id="scene-credit">
+          {% if photos and photos.0.attribution %}
+          <a href="{{ photos.0.source_url }}" target="_blank" rel="noopener noreferrer">{{ photos.0.attribution }}</a>
+          {% if photos.0.modification_note %} · {{ photos.0.modification_note }}{% endif %}
+          {% if photos.0.license_name and photos.0.license_url %} · <a href="{{ photos.0.license_url }}" target="_blank" rel="noopener noreferrer">{{ photos.0.license_name }}</a>{% endif %}
+          {% endif %}
+        </span>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-arrow" type="button" aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+        <div class="carousel-dots" aria-label="Choose a photo">
+          {% for photo in photos %}
+          <button class="carousel-dot" type="button" aria-label="Show photo {{ forloop.counter }}: {{ photo.title }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" data-image="{{ photo.image.url }}" data-title="{{ photo.title }}" data-alt="{{ photo.alt_text }}" data-credit="{{ photo.attribution }}" data-modification="{{ photo.modification_note }}" data-source="{{ photo.source_url }}" data-license="{{ photo.license_name }}" data-license-url="{{ photo.license_url }}" data-focus-x="{{ photo.focus_x }}" data-focus-y="{{ photo.focus_y }}"></button>
+          {% endfor %}
+        </div>
+        <button class="carousel-arrow" type="button" aria-label="Next photo"><span aria-hidden="true">→</span></button>
+        <button class="carousel-pause" type="button" aria-label="Pause slideshow" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+      <div class="carousel-progress"><span></span></div>
+    </section>
+
+    <section class="approach section-pad" id="approach">
+      <div class="section-heading">
+        <p class="eyebrow">A practical place to start</p>
+        <h2>Good recycling starts<br>before the baler.</h2>
+      </div>
+      <div class="approach-content">
+        <p class="section-lede">The right material, in the right form, is more useful to everyone. We’re building our PET recovery around what buyers actually accept—not what we hope they’ll take.</p>
+        <div class="principles">
+          <a class="principle" href="{% url 'guide_material' %}">
+            <span class="principle-no">01</span>
+            <div><h3>Know the material</h3><p>Understand the PET we collect and the form it needs to take.</p></div>
+            <span class="principle-icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="principle" href="{% url 'guide_sort' %}">
+            <span class="principle-no">02</span>
+            <div><h3>Sort to a real spec</h3><p>Ask buyers about contamination, preparation, and minimum volume.</p></div>
+            <span class="principle-icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="principle" href="{% url 'guide_proof' %}">
+            <span class="principle-no">03</span>
+            <div><h3>Keep the proof</h3><p>Record what’s verbal, what’s written, and what’s confirmed.</p></div>
+            <span class="principle-icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="industrial-process section-pad" aria-labelledby="industrial-process-title">
+      <div class="industrial-process-panel">
+        <figure class="industrial-process-image">
+          <img src="{% static 'images/recycling-industrial-line.webp' %}" alt="Industrial plastic recycling machinery with a feed hopper and processed plastic pellets" width="663" height="294" loading="lazy">
+          <span class="industrial-process-tag">INDUSTRIAL PROCESS · REFERENCE</span>
+          <figcaption>Illustrative machinery only — not shown as an Obibininortey facility.</figcaption>
+        </figure>
+        <div class="industrial-process-copy">
+          <p class="eyebrow">From collection to processing</p>
+          <h2 id="industrial-process-title">How PET can move through an industrial line.</h2>
+          <p class="industrial-process-lede">A reliable process starts with inspection and sorting, then prepares material to a real buyer specification. The exact steps depend on the material, the confirmed equipment, and the product a buyer accepts.</p>
+          <ol class="industrial-process-steps">
+            <li><a class="industrial-process-step-link" href="{% url 'guide_receive' %}"><span>01</span><div><h3>Receive &amp; inspect</h3><p>Check material type, moisture, contamination, and batch weight.</p></div><i aria-hidden="true">↗</i></a></li>
+            <li><a class="industrial-process-step-link" href="{% url 'guide_sort' %}"><span>02</span><div><h3>Sort to specification</h3><p>Separate target PET and remove incompatible material using confirmed buyer rules.</p></div><i aria-hidden="true">↗</i></a></li>
+            <li><a class="industrial-process-step-link" href="{% url 'guide_prepare' %}"><span>03</span><div><h3>Prepare the stream</h3><p>Wash, shred, or dry only where the chosen process and buyer specification require it.</p></div><i aria-hidden="true">↗</i></a></li>
+            <li><a class="industrial-process-step-link" href="{% url 'guide_verify' %}"><span>04</span><div><h3>Process &amp; verify</h3><p>Use suitable equipment for the agreed product form, then check and record output quality.</p></div><i aria-hidden="true">↗</i></a></li>
+          </ol>
+          <p class="industrial-process-note"><span aria-hidden="true">i</span> Proposed workflow only. The photo does not confirm installed equipment, operating capacity, or current production at our Ghana site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-section section-pad" id="impact">
+      <div class="impact-intro">
+        <p class="eyebrow">A Ghana-wide ambition</p>
+        <h2>A stronger recycling future should create <span>local value.</span></h2>
+        <figure class="impact-photo">
+          <img src="{% static 'images/impact-recycling-team.webp' %}" alt="Workers sorting plastic beside industrial recycling machinery" width="653" height="272" loading="lazy">
+          <span class="impact-photo-tag">PEOPLE · PROCESS · POSSIBILITY</span>
+          <figcaption>Illustrative recycling operations — location and ownership are not confirmed.</figcaption>
+        </figure>
+        <p>Our long-term aim is to work alongside Ghana’s local authorities and communities, while opening up practical skills and job opportunities as the project grows.</p>
+        <span class="impact-status"><i></i> VISION IN DEVELOPMENT · NO PARTNERSHIPS OR JOBS CONFIRMED</span>
+      </div>
+      <div class="impact-pillars">
+        <a class="impact-pillar" href="{% url 'impact_collaborate' %}"><span class="impact-pillar-number">01</span><div><h3>Collaborate locally</h3><p>We want to explore responsible collaboration with local authorities, recyclers, and community groups.</p></div><span class="impact-pillar-arrow" aria-hidden="true">↗</span></a>
+        <a class="impact-pillar" href="{% url 'impact_work' %}"><span class="impact-pillar-number">02</span><div><h3>Build pathways to work</h3><p>Our ambition is to support accessible local jobs and skills development as operations take shape.</p></div><span class="impact-pillar-arrow" aria-hidden="true">↗</span></a>
+        <a class="impact-pillar" href="{% url 'impact_trust' %}"><span class="impact-pillar-number">03</span><div><h3>Compete through trust</h3><p>Buyer-led specifications, visible proof, and transparent communication can help build a more reliable material supply.</p></div><span class="impact-pillar-arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="impact-sponsor">
+        <p>Want to help shape the next step?</p>
+        <a class="button button-dark" href="{% url 'store:sponsor' %}">Discuss project sponsorship <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="materials section-pad" id="materials">
+      <div class="materials-intro">
+        <p class="eyebrow eyebrow-light">The material we're exploring</p>
+        <h2>One material.<br><span>Clearer answers.</span></h2>
+        <p>Our initial focus is PET plastic. The exact product form is still being confirmed with potential buyers before we commit to a sorting specification.</p>
+        <a class="button button-light" href="#buyer-proof">See the buyer questions <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="material-card">
+        <div class="material-card-top"><span>01 / MATERIAL FOCUS</span><span class="material-icon" aria-hidden="true">↗</span></div>
+        <div class="pet-mark">PET<span>♻</span></div>
+        <h3>Polyethylene<br>terephthalate</h3>
+        <div class="material-divider"></div>
+        <div class="form-row"><span>FORM</span><strong>To be confirmed</strong></div>
+        <div class="form-options"><span>Baled</span><span>Flakes</span><span>Other</span></div>
+        <p class="material-footnote"><span>!</span> We won’t claim a buyer specification until it’s verified.</p>
+      </div>
+      <div class="materials-decoration" aria-hidden="true">PET · RECOVER · REPEAT ·</div>
+    </section>
+
+    <section class="store-preview section-pad" id="store">
+      <div class="store-heading">
+        <div>
+          <p class="eyebrow">The Obibininortey store</p>
+          <h2>Good finds.<br><span>A lighter footprint.</span></h2>
+        </div>
+        <a class="text-link" href="{% url 'store:catalog' %}">Explore the store <span aria-hidden="true">↗</span></a>
+      </div>
+      {% if products %}
+      <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card glass-card">
+          <a class="product-photo" href="{{ product.get_absolute_url }}">
+            <img src="{{ product.image.url }}" alt="{{ product.image_alt|default:product.name }}" loading="lazy">
+            {% if product.category %}<span class="product-category">{{ product.category }}</span>{% endif %}
+          </a>
+          <div class="product-card-info">
+            <a href="{{ product.get_absolute_url }}"><h3>{{ product.name }}</h3></a>
+            <p>{{ product.short_description }}</p>
+            <div class="product-card-bottom">
+              <strong>GH¢{{ product.price|floatformat:2 }}</strong>
+              <form method="post" action="{% url 'store:add_to_cart' product.id %}">
+                {% csrf_token %}<input type="hidden" name="quantity" value="1">
+                <button type="submit" aria-label="Add {{ product.name }} to basket">Add <span aria-hidden="true">+</span></button>
+              </form>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="store-empty glass-card">
+        <span class="store-empty-icon" aria-hidden="true">✳</span>
+        <div><h3>Our first collection is taking shape.</h3><p>Products, photos, and GH¢ prices can be added through the store dashboard. No placeholder products or prices are shown.</p></div>
+        <a class="button button-dark" href="{% url 'store:catalog' %}">Visit the store <span aria-hidden="true">↗</span></a>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="buyer-proof section-pad" id="buyer-proof">
+      <div class="proof-heading">
+        <div>
+          <p class="eyebrow">The PET buyer proof annex</p>
+          <h2>Real conversations.<br><span>Honest status.</span></h2>
+        </div>
+        <div class="draft-badge"><span></span> DRAFT 1 · IN PROGRESS</div>
+      </div>
+      <p class="proof-intro">This is a working shortlist—not confirmed offtake. We’ll update it as buyers share verifiable specifications and terms.</p>
+      <div class="proof-status">
+        <span class="status-icon" aria-hidden="true">↗</span>
+        <div><span class="status-label">CURRENT PROOF STATUS</span><strong>No signed offtake yet</strong></div>
+        <span class="status-note">No buyer, price, or volume is represented as confirmed.</span>
+      </div>
+      <div class="buyer-table-wrap">
+        <div class="buyer-table-head"><span>BUYER</span><span>ACCEPTED FORM &amp; SPEC</span><span>PRICE / PAYMENT</span><span>PROOF</span></div>
+        <article class="buyer-row">
+          <span class="buyer-name"><span class="buyer-number">01</span>Buyer A</span>
+          <span class="buyer-detail"><span class="mobile-label">SPEC</span>TBD · Ask what causes rejection</span>
+          <span class="buyer-detail"><span class="mobile-label">TERMS</span>Price basis and payment terms TBD</span>
+          <span class="proof-tag">NOT CONTACTED</span>
+        </article>
+        <article class="buyer-row">
+          <span class="buyer-name"><span class="buyer-number">02</span>Buyer B</span>
+          <span class="buyer-detail"><span class="mobile-label">SPEC</span>TBD · Accepted form not confirmed</span>
+          <span class="buyer-detail"><span class="mobile-label">TERMS</span>Price basis and payment terms TBD</span>
+          <span class="proof-tag">NOT CONTACTED</span>
+        </article>
+        <article class="buyer-row">
+          <span class="buyer-name"><span class="buyer-number">03</span>Buyer C</span>
+          <span class="buyer-detail"><span class="mobile-label">SPEC</span>TBD · Accepted form not confirmed</span>
+          <span class="buyer-detail"><span class="mobile-label">TERMS</span>Price basis and payment terms TBD</span>
+          <span class="proof-tag">NOT CONTACTED</span>
+        </article>
+      </div>
+      <p class="proof-footnote"><span>NOTE</span> Any pricing captured will be labeled verbal/indicative until received in writing. Deductions, minimum volumes, and payment terms still need confirmation.</p>
+      <div class="next-action">
+        <div class="next-icon" aria-hidden="true">↗</div>
+        <div><span class="next-label">NEXT ACTION · CONTACT #1</span><h3>Start with one useful question.</h3><p>Identify one real buyer, book a call or visit, and ask what they buy—and what makes them reject a batch.</p></div>
+        <a class="button button-dark" href="#contact">Use the outreach script <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="outreach section-pad" id="contact">
+      <div class="outreach-heading">
+        <p class="eyebrow eyebrow-light">A first approach, ready to go</p>
+        <h2>Let’s get specific.</h2>
+        <p>Have PET buying requirements to share? We’d like to understand your spec before we sort to it.</p>
+      </div>
+      <div class="outreach-card">
+        <div class="script-tabs" role="tablist" aria-label="Outreach format">
+          <button class="script-tab active" type="button" role="tab" aria-selected="true" data-tab="email">Email</button>
+          <button class="script-tab" type="button" role="tab" aria-selected="false" data-tab="call">Call opener</button>
+        </div>
+        <div class="script-content" id="email-panel" role="tabpanel">
+          <span class="script-subject">SUBJECT: PET OFFTAKE INQUIRY — OBIBININORTEY PRODUCTION</span>
+          <p>Hello, we’re mapping PET buyers to align our sorting with your specifications. What form of PET do you buy today, and what causes you to reject a batch? Could you also share your minimum volume, price basis, and payment terms? Thank you, Obibininortey Production.</p>
+        </div>
+        <div class="script-content hidden" id="call-panel" role="tabpanel" hidden>
+          <span class="script-subject">QUICK CALL OPENER</span>
+          <p>Good morning, my name is [your name], calling from Obibininortey Production. We’re mapping PET buyers so we can sort to spec, not guess prices. What form do you actually buy today, and what makes you reject a batch?</p>
+          <p class="call-followup">If they’re interested: “Could you share your minimum volume, contamination tolerance, price basis, and payment terms?”</p>
+        </div>
+        <div class="script-footer">
+          <span>Use only the details you can verify.</span>
+          <button class="copy-button" type="button"><span class="copy-icon" aria-hidden="true">▢</span> <span class="copy-label">Copy email</span></button>
+        </div>
+      </div>
+      <div class="contact-bottom">
+        <span>OBIBININORTEY PRODUCTION</span>
+        <p>Buyer, recycler, or community partner?<br><a href="#buyer-proof">Review our buyer-proof annex <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="contact-disclaimer">Business contact details to be added before publishing.</div>
+    </section>
+  </main>
+
+  {% include 'partials/site_footer.html' %}
+</body>
+</html>

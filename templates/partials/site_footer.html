@@ -1,0 +1,88 @@
+{% load static %}
+<footer class="site-footer site-footer-large">
+  <div class="footer-main">
+    <section class="footer-brand-panel">
+      <a class="brand footer-brand" href="{% url 'home' %}" aria-label="ObibiniNortey Recycling — Sustainable Resources, Responsible Futures">
+        <span class="brand-logo-wrap footer-brand-logo-wrap">
+          <img class="brand-logo" src="{% static 'images/obibininortey-logo.webp' %}" alt="">
+          <span class="brand-sparkle brand-sparkle-one" aria-hidden="true">✦</span>
+          <span class="brand-sparkle brand-sparkle-two" aria-hidden="true">✧</span>
+          <span class="brand-sparkle brand-sparkle-three" aria-hidden="true">✦</span>
+        </span>
+      </a>
+      <p class="footer-tagline">Make waste<br><span>worth more.</span></p>
+      <p class="footer-description">A Ghana-rooted recycling future, built through practical recovery and honest partnerships.</p>
+      <div class="footer-address">
+        <span class="footer-label">OUR ADDRESS</span>
+        <p>{% if business_contact and business_contact.address %}{{ business_contact.address }}{% else %}Ghana - full business address to be added{% endif %}</p>
+        {% if business_contact and business_contact.contact_email %}
+        <a href="mailto:{{ business_contact.contact_email }}">{{ business_contact.contact_email }}</a>
+        {% else %}
+        <span class="footer-contact-placeholder">Business email to be added</span>
+        {% endif %}
+      </div>
+    </section>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <span class="footer-label">EXPLORE</span>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About us</a>
+      <a href="{% url 'services' %}">Services</a>
+      <a href="{% url 'production' %}">Production</a>
+      <a href="{% url 'project_gallery' %}">Project gallery</a>
+      <a href="{% url 'store:catalog' %}">Store</a>
+      <a href="{% url 'store:cart' %}">Your basket</a>
+      <a href="{% url 'store:contact' %}">Contact us</a>
+      <a href="{% url 'home' %}#buyer-proof">PET buyer proof</a>
+    </nav>
+
+    <section class="footer-social">
+      <span class="footer-label">FOLLOW THE JOURNEY</span>
+      <h2>Let’s make<br><span>good things</span> happen.</h2>
+      <div class="footer-social-grid">
+        {% for social in footer_social_links %}
+          {% if social.url %}
+          <a class="social-link" href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="Visit our {{ social.name }} profile">
+          {% else %}
+          <span class="social-link social-link-disabled" aria-label="{{ social.name }} profile link to be added" title="Add the {{ social.name }} profile URL in Django Admin">
+          {% endif %}
+            {% if social.icon == 'facebook' %}
+            <span class="social-mark social-letter" aria-hidden="true">f</span>
+            {% elif social.icon == 'instagram' %}
+            <svg class="social-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="social-dot" cx="17.5" cy="6.8" r="1"></circle></svg>
+            {% elif social.icon == 'linkedin' %}
+            <span class="social-mark social-letter social-linkedin-mark" aria-hidden="true">in</span>
+            {% elif social.icon == 'x' %}
+            <span class="social-mark social-letter social-x-mark" aria-hidden="true">X</span>
+            {% elif social.icon == 'rumble' %}
+            <span class="social-mark social-letter social-rumble-mark" aria-hidden="true">R</span>
+            {% elif social.icon == 'tiktok' %}
+            <span class="social-mark social-letter social-tiktok-mark" aria-hidden="true">♪</span>
+            {% elif social.icon == 'youtube' %}
+            <svg class="social-mark social-youtube-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.2a2.5 2.5 0 0 0-1.8-1.8C17.6 5 12 5 12 5s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 7.2 26 26 0 0 0 2.6 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C6.4 19 12 19 12 19s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-4.8 26 26 0 0 0-.4-4.8Z"></path><path class="social-play" d="m10 9 5 3-5 3V9Z"></path></svg>
+            {% else %}
+            <span class="social-mark social-letter" aria-hidden="true">W</span>
+            {% endif %}
+          {% if social.url %}</a>{% else %}</span>{% endif %}
+        {% endfor %}
+      </div>
+      <p class="footer-social-note">Profile links will open here once they’re added.</p>
+      <a class="footer-contact-link" href="{% url 'store:contact' %}">Have a PET buyer spec to share? <span aria-hidden="true">↗</span></a>
+      <a class="button footer-sponsor-button" href="{% url 'store:sponsor' %}">Sponsor this project <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+
+  <div class="footer-watermark" aria-hidden="true">OBIBININORTEY</div>
+  <div class="footer-bottom">
+    <div class="footer-credit">
+      <span class="footer-copy">© {% now "Y" %} Obibininortey Production</span>
+      {% if business_contact.footer_credit_url %}
+      <a class="footer-credit-link" href="{{ business_contact.footer_credit_url }}" target="_blank" rel="noopener noreferrer">Empowered by DukeVadis Group <span aria-hidden="true">↗</span></a>
+      {% else %}
+      <span class="footer-credit-label">Empowered by DukeVadis Group</span>
+      {% endif %}
+    </div>
+    <span>Ghana · Circular futures, built together</span>
+    <a href="{% url 'home' %}#top">BACK TO TOP ↑</a>
+  </div>
+</footer>

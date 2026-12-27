@@ -1,0 +1,32 @@
+{% extends 'store/base.html' %}
+{% block title %}Order Enquiry — Obibininortey Production{% endblock %}
+{% block content %}
+<section class="checkout-page">
+  <p class="eyebrow">No payment collected online</p>
+  <h1>Send an order<br>enquiry.</h1>
+  <p class="checkout-intro">Share your contact details and we’ll confirm availability, payment, and delivery or pickup before your order is finalized.</p>
+  <div class="checkout-layout">
+    <form class="checkout-form glass-card" method="post">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      {% endfor %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      <button class="button button-dark" type="submit">Submit order enquiry <span aria-hidden="true">↗</span></button>
+      <p class="store-terms">Submitting an enquiry does not charge you or confirm a delivery date.</p>
+    </form>
+    <aside class="checkout-summary glass-card">
+      <p class="eyebrow">Your order</p>
+      {% for item in items %}
+      <div class="checkout-line"><span>{{ item.quantity }} × {{ item.product.name }}</span><strong>GH¢{{ item.subtotal|floatformat:2 }}</strong></div>
+      {% endfor %}
+      <div class="checkout-total"><span>Subtotal</span><strong>GH¢{{ total|floatformat:2 }}</strong></div>
+      <p>Payment and delivery are arranged directly with you after we review the request.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

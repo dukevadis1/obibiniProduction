@@ -1,0 +1,60 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Project gallery — Obibininortey Production{% endblock %}
+{% block description %}Explore Obibininortey Production's Ghana project albums and follow future community recycling work.{% endblock %}
+
+{% block content %}
+<section class="project-gallery-hero glass-card">
+  <p class="eyebrow">The project gallery · Ghana</p>
+  <h1>Stories we’ll build <span>together.</span></h1>
+  <p>Browse our project albums for community clean-ups, PET recovery, recycling education, and local skills. These starter albums are planned categories—not evidence of completed activities.</p>
+  {% if user.is_staff %}
+  <a class="button button-dark" href="{% url 'admin:gallery_projectalbum_changelist' %}">Manage albums in Admin <span aria-hidden="true">↗</span></a>
+  {% endif %}
+</section>
+
+<div class="project-gallery-note" role="note">
+  <span aria-hidden="true">i</span>
+  <p><strong>Honest project records.</strong> Photos will be added as activities take place. Upload them inside the matching album in Django Admin; the existing recycling carousel remains a separate reference gallery.</p>
+</div>
+
+<section class="project-albums" aria-labelledby="project-albums-title">
+  <div class="project-albums-heading">
+    <div>
+      <p class="eyebrow">A place for what comes next</p>
+      <h2 id="project-albums-title">Project albums</h2>
+    </div>
+    <span>{{ albums|length }} starter album{{ albums|length|pluralize }}</span>
+  </div>
+
+  <div class="project-album-grid">
+    {% for album in albums %}
+    <a class="project-album-card glass-card" href="{% url 'project_album' album.slug %}">
+      <div class="project-album-visual">
+        {% if album.active_photos %}
+        <img src="{{ album.active_photos.0.image.url }}" alt="{{ album.active_photos.0.alt_text }}" loading="lazy">
+        {% else %}
+        <div class="project-album-art" aria-hidden="true">
+          <span>{{ forloop.counter|stringformat:"02d" }}</span>
+          <i></i><i></i><i></i>
+        </div>
+        {% endif %}
+        <span class="project-album-status">{{ album.get_status_display }}</span>
+        <span class="project-album-count">{% if album.photo_count %}{{ album.photo_count }} photo{{ album.photo_count|pluralize }}{% else %}No photos yet{% endif %}</span>
+      </div>
+      <div class="project-album-copy">
+        <span class="project-album-location">{% if album.location %}{{ album.location }}{% else %}Ghana · location to be added{% endif %}</span>
+        <h3>{{ album.title }}</h3>
+        <p>{{ album.summary }}</p>
+        <span class="project-album-open">Open album <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+    {% empty %}
+    <div class="project-gallery-empty glass-card">
+      <span aria-hidden="true">✳</span>
+      <div><h3>Project albums are being prepared.</h3><p>Albums will appear here when they are published by the team.</p></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

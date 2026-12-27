@@ -1,0 +1,11 @@
+{% extends 'store/base.html' %}
+{% block title %}Message Received — Obibininortey Production{% endblock %}
+{% block content %}
+<section class="order-received glass-card">
+  <span class="order-success-icon" aria-hidden="true">✓</span>
+  <p class="eyebrow">Message received</p>
+  <h1>Thanks for reaching out.</h1>
+  <p>Your message has been saved for our team to review. We’ll follow up using the email address you provided.</p>
+  <a class="button button-dark" href="{% url 'home' %}">Back to home <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

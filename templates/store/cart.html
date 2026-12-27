@@ -1,0 +1,45 @@
+{% extends 'store/base.html' %}
+{% block title %}Your Basket — Obibininortey Production{% endblock %}
+{% block content %}
+<section class="cart-page">
+  <p class="eyebrow">Your selection</p>
+  <h1>Your basket.</h1>
+  {% if items %}
+  <div class="cart-layout">
+    <div class="cart-items">
+      {% for item in items %}
+      <article class="cart-item glass-card">
+        <a class="cart-item-image" href="{{ item.product.get_absolute_url }}"><img src="{{ item.product.image.url }}" alt="{{ item.product.image_alt|default:item.product.name }}"></a>
+        <div class="cart-item-info">
+          <a href="{{ item.product.get_absolute_url }}"><h2>{{ item.product.name }}</h2></a>
+          <span>GH¢{{ item.product.price|floatformat:2 }} each</span>
+          <form class="cart-update-form" method="post" action="{% url 'store:update_cart' %}">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ item.product.id }}">
+            <label for="quantity-{{ item.product.id }}">Qty</label>
+            <input id="quantity-{{ item.product.id }}" type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99">
+            <button type="submit" name="action" value="update">Update</button>
+            <button type="submit" name="action" value="remove" class="remove-item">Remove</button>
+          </form>
+        </div>
+        <strong class="cart-item-total">GH¢{{ item.subtotal|floatformat:2 }}</strong>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="cart-summary glass-card">
+      <p class="eyebrow">Order summary</p>
+      <div><span>Subtotal</span><strong>GH¢{{ total|floatformat:2 }}</strong></div>
+      <p>Delivery and final details are confirmed after your enquiry.</p>
+      <a class="button button-dark" href="{% url 'store:checkout' %}">Continue to order enquiry <span aria-hidden="true">→</span></a>
+      <a class="continue-shopping" href="{% url 'store:catalog' %}">Continue shopping</a>
+    </aside>
+  </div>
+  {% else %}
+  <div class="store-empty glass-card">
+    <span class="store-empty-icon" aria-hidden="true">○</span>
+    <div><h3>Your basket is waiting.</h3><p>Browse the store and add a product to start an order enquiry.</p></div>
+    <a class="button button-dark" href="{% url 'store:catalog' %}">Browse products <span aria-hidden="true">↗</span></a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

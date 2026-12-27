@@ -1,0 +1,106 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ guide.title }} — Our impact | Obibininortey Production{% endblock %}
+{% block description %}{{ guide.summary }}{% endblock %}
+
+{% block content %}
+<div class="impact-guide-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{% url 'home' %}#impact">Our impact</a><span aria-hidden="true">/</span><span aria-current="page">{{ guide.title }}</span>
+  </nav>
+
+  <section class="impact-guide-hero glass-card">
+    <div class="impact-guide-copy">
+      <p class="eyebrow">IMPACT PRINCIPLE · {{ guide.number }}</p>
+      <h1>{{ guide.title }}</h1>
+      <p class="impact-guide-intro">{{ guide.intro }}</p>
+      <span class="impact-guide-status"><i aria-hidden="true"></i>{{ guide.status_label }}</span>
+    </div>
+    <figure class="impact-guide-photo">
+      <img src="{% static guide.hero_image %}" alt="{{ guide.hero_alt }}" loading="eager">
+      <figcaption>{{ guide.hero_caption }} <strong>Vision image · not project evidence</strong></figcaption>
+    </figure>
+  </section>
+
+  <div class="impact-guide-vision-note" role="note">
+    <span aria-hidden="true">i</span>
+    <p><strong>Vision images, not proof of operations.</strong> These supplied illustrations do not confirm any facility, equipment, job, programme, partnership, buyer, or material volume. Any organization names or signs appearing in concept art are unverified.</p>
+  </div>
+
+  <nav class="impact-guide-nav" aria-label="Explore impact principles">
+    {% for item in journey %}
+    <a href="{{ item.url }}"{% if item.number == guide.number %} aria-current="page"{% endif %}>
+      <span>{{ item.number }}</span>
+      <strong>{{ item.title }}</strong>
+      <i aria-hidden="true">↗</i>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <section class="impact-guide-content">
+    <div class="impact-guide-content-heading">
+      <p class="eyebrow">A RESPONSIBLE APPROACH</p>
+      <h2>{{ guide.section_heading }}</h2>
+      <p>{{ guide.overview }}</p>
+    </div>
+    <div class="impact-guide-action-grid">
+      {% for action in guide.actions %}
+      <article class="impact-guide-action glass-card">
+        <span>{{ forloop.counter|stringformat:"02d" }}</span>
+        <h3>{{ action.title }}</h3>
+        <p>{{ action.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="impact-vision-gallery" aria-labelledby="impact-vision-title">
+    <div class="impact-guide-content-heading">
+      <p class="eyebrow">THE VISION IN PICTURES</p>
+      <h2 id="impact-vision-title">Ideas for a stronger circular future.</h2>
+      <p>These supplied images illustrate possible activities and outcomes. Each caption explains what is—and is not—being represented.</p>
+    </div>
+    <div class="impact-vision-grid">
+      {% for image in guide.images %}
+      <figure class="impact-vision-card glass-card{% if image.panorama %} is-panorama{% endif %}">
+        <img src="{% static image.file %}" alt="{{ image.alt }}" loading="lazy">
+        <figcaption>
+          <span>{{ image.caption }}</span>
+          <strong>ILLUSTRATIVE VISION · NOT CONFIRMED OPERATIONS</strong>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="impact-guide-field-note">
+    <span class="eyebrow">GHANA FIELD NOTE</span>
+    <h2>Keep local context at the centre.</h2>
+    <p>{{ guide.field_note }}</p>
+  </aside>
+
+  <section class="impact-guide-checklist glass-card">
+    <div>
+      <p class="eyebrow">PRACTICAL NEXT STEPS</p>
+      <h2>What responsible progress looks like</h2>
+    </div>
+    <ul>
+      {% for item in guide.checklist %}
+      <li><span aria-hidden="true">✓</span>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <p class="impact-guide-disclaimer">{{ guide.disclaimer }}</p>
+
+  <section class="impact-guide-cta glass-card">
+    <div>
+      <p class="eyebrow">CONTINUE THE CONVERSATION</p>
+      <h2>Build the next step with care.</h2>
+      <p>We’ll share confirmed information as plans develop. Ask us about this focus area or explore the related buyer-proof records.</p>
+    </div>
+    <a class="button button-dark" href="{{ guide.cta_url }}">{{ guide.cta_label }} <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+{% endblock %}

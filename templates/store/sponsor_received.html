@@ -1,0 +1,12 @@
+{% extends 'store/base.html' %}
+{% block title %}Sponsorship Enquiry Received — Obibininortey Production{% endblock %}
+{% block content %}
+<section class="order-received glass-card sponsor-received">
+  <span class="order-success-icon" aria-hidden="true">✓</span>
+  <p class="eyebrow">Enquiry received</p>
+  <h1>Thank you for your interest.</h1>
+  <p>Your sponsorship enquiry has been saved for our team to review. We’ll follow up using the email address you provided.</p>
+  <p class="store-terms">This is not a payment receipt or a confirmation of sponsorship. No payment was collected.</p>
+  <a class="button button-dark" href="{% url 'home' %}">Back to home <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

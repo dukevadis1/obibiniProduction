@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %}
+{% block title %}Enquiry Received — Obibininortey Production{% endblock %}
+{% block content %}
+<section class="order-received glass-card">
+  <span class="order-success-icon" aria-hidden="true">✓</span>
+  <p class="eyebrow">Order enquiry received</p>
+  <h1>Thank you, {{ order.customer_name }}.</h1>
+  <p>Your request is saved. Our team will contact you at <strong>{{ order.phone_number }}</strong> to confirm availability, payment, and delivery or pickup.</p>
+  <div class="order-reference"><span>REFERENCE</span><strong>{{ order.reference }}</strong></div>
+  <p class="order-total">Enquiry subtotal <strong>GH¢{{ order.total|floatformat:2 }}</strong></p>
+  <p class="store-terms">No payment has been taken and your order is not confirmed until we contact you.</p>
+  {% if whatsapp_url %}<a class="button button-dark" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Continue in WhatsApp <span aria-hidden="true">↗</span></a>{% endif %}
+  <a class="continue-shopping" href="{% url 'store:catalog' %}">Return to the store</a>
+</section>
+{% endblock %}

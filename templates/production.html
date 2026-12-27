@@ -1,0 +1,71 @@
+{% extends 'store/base.html' %}
+{% block title %}Production Process — Obibininortey Production{% endblock %}
+{% block description %}Explore the proposed PET recycling workflow and production video updates from Obibininortey Production in Ghana.{% endblock %}
+{% block content %}
+<section class="production-hero glass-card">
+  <p class="eyebrow">Production · Ghana · In development</p>
+  <h1>From collected PET<br>to <span>a better next life.</span></h1>
+  <p>See the workflow we’re developing for PET recovery. This is a planning outline—not a claim of current facility operations, equipment, or capacity.</p>
+  <div class="production-status"><span></span> PROCESS AND CAPACITY TO BE CONFIRMED</div>
+</section>
+
+<section class="production-process">
+  <div class="production-section-heading">
+    <div><p class="eyebrow">A proposed workflow</p><h2>Every step starts<br>with the material.</h2></div>
+    <p>Final handling and preparation will depend on the buyer’s confirmed requirements. Collection routes, specifications, and operating capacity are still being verified.</p>
+  </div>
+  <div class="process-timeline">
+    {% for step in process_steps %}
+    <article class="process-card glass-card">
+      <div class="process-card-top"><span>{{ forloop.counter|stringformat:"02d" }}</span><i aria-hidden="true"></i></div>
+      <h3>{{ step.title }}</h3>
+      <strong>{{ step.summary }}</strong>
+      <p>{{ step.description }}</p>
+    </article>
+    {% empty %}
+    <div class="process-empty glass-card"><p>Process details are being confirmed and will be added here.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="production-video-section">
+  <div class="production-section-heading">
+    <div><p class="eyebrow">From the production floor</p><h2>Watch the process<br><span>take shape.</span></h2></div>
+    <p>Original videos will be added as production updates become available. Until then, these spaces are clearly marked as placeholders.</p>
+  </div>
+  <div class="production-video-grid">
+    {% for item in production_videos %}
+    <article class="production-video-card glass-card">
+      {% if item.video_file %}
+      <video class="production-video-player" controls preload="metadata" aria-label="{{ item.title }} video"{% if item.cover_image %} poster="{{ item.cover_image.url }}"{% endif %}>
+        <source src="{{ item.video_file.url }}">
+        Your browser does not support this video.
+      </video>
+      {% else %}
+      <div class="video-placeholder">
+        {% if item.cover_image %}<img src="{{ item.cover_image.url }}" alt="{{ item.cover_alt|default:item.title }}" loading="lazy">{% endif %}
+        <span class="video-play-mark" aria-hidden="true">▶</span>
+        <span class="video-placeholder-label">VIDEO COMING SOON</span>
+      </div>
+      {% endif %}
+      <div class="production-video-copy">
+        {% if item.category %}<span class="video-category">{{ item.category }}</span>{% endif %}
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description|default:"A production update will be uploaded here." }}</p>
+      </div>
+    </article>
+    {% empty %}
+    <div class="video-empty glass-card">
+      <span class="video-play-mark" aria-hidden="true">▶</span>
+      <div><h3>Our first production videos are on the way.</h3><p>Upload an update when it’s ready and it will appear in this space.</p></div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="production-video-note">No process videos have been published yet. We’ll add original footage here as it becomes available.</p>
+</section>
+
+<section class="production-cta glass-card">
+  <div><p class="eyebrow">Buyer-led, not guessed</p><h2>Have a PET spec we should work to?</h2><p>Share accepted form, contamination tolerance, minimum volume, pricing basis, and payment terms.</p></div>
+  <a class="button button-dark" href="{% url 'home' %}#buyer-proof">See the buyer-proof status <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

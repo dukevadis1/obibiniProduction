@@ -1,0 +1,38 @@
+{% extends 'store/base.html' %}
+{% block title %}Sponsor the Project — Obibininortey Production{% endblock %}
+{% block description %}Register a non-binding sponsorship enquiry to support Obibininortey Production's planned PET recovery and local opportunity goals in Ghana.{% endblock %}
+{% block content %}
+<section class="sponsor-hero glass-card">
+  <p class="eyebrow">Partnerships · Ghana</p>
+  <h1>Help move a<br><span>good idea forward.</span></h1>
+  <p>We’re exploring support for a Ghana-rooted PET recovery project, including community collaboration and future skills and job opportunities.</p>
+  <div class="sponsor-disclaimer"><strong>Enquiry only.</strong> No online payment is collected, and this form does not confirm a partnership, funding commitment, or project capacity.</div>
+</section>
+<section class="sponsor-layout">
+  <div class="sponsor-context">
+    <p class="eyebrow">Where support could help</p>
+    <h2>Build the foundations<br>with us.</h2>
+    <p>Tell us what kind of collaboration you have in mind. We’ll review the enquiry and follow up using the contact details you provide.</p>
+    <ul>
+      <li>Community collection and recycling</li>
+      <li>Equipment and material preparation</li>
+      <li>Skills development and future jobs</li>
+      <li>Potential local-authority collaboration</li>
+    </ul>
+    <p class="sponsor-smallprint">These are areas we hope to develop; no partnership, job, or funding arrangement is currently confirmed here.</p>
+  </div>
+  <form class="sponsor-form glass-card" method="post">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="form-field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+    {% endfor %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <button class="button button-dark" type="submit">Send sponsorship enquiry <span aria-hidden="true">↗</span></button>
+    <p class="store-terms">Your details will be used to follow up on this enquiry. No payment details are requested.</p>
+  </form>
+</section>
+{% endblock %}

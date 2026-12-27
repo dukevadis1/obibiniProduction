@@ -1,0 +1,116 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}{{ guide.title }} — PET Recycling Guide | Obibininortey Production{% endblock %}
+{% block description %}{{ guide.summary }}{% endblock %}
+{% block content %}
+<div class="process-guide-page">
+  <nav class="process-guide-breadcrumbs" aria-label="Breadcrumb">
+    <a href="{% url 'production' %}">Production</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ guide.title }}</span>
+  </nav>
+
+  <section class="process-guide-hero glass-card" aria-labelledby="guide-title">
+    <div class="process-guide-copy">
+      <p class="eyebrow">PET LEARNING GUIDE · {{ guide.number_label }} {{ guide.number }}</p>
+      <h1 id="guide-title">{{ guide.title }}</h1>
+      <p class="process-guide-intro">{{ guide.intro }}</p>
+      <div class="process-guide-status"><span></span> {{ guide.status_label }}</div>
+    </div>
+    <figure class="process-guide-photo">
+      {% if guide.photo %}
+      <img src="{{ guide.photo.image.url }}" alt="{{ guide.photo.alt_text }}" loading="lazy">
+      {% else %}
+      <img src="{% static guide.fallback_image %}" alt="{{ guide.fallback_alt }}" loading="lazy">
+      {% endif %}
+      <figcaption>
+        <span class="guide-photo-caption">{{ guide.photo_caption }}{% if guide.photo and guide.photo.location %} · {{ guide.photo.location }}{% endif %}</span>
+        {% if guide.photo %}
+        <span class="guide-photo-credit">
+          {% if guide.photo.source_url %}<a href="{{ guide.photo.source_url }}" target="_blank" rel="noopener noreferrer">Photo source</a>{% endif %}
+          {% if guide.photo.attribution %} · {{ guide.photo.attribution }}{% endif %}
+          {% if guide.photo.modification_note %} · {{ guide.photo.modification_note }}{% endif %}
+          {% if guide.photo.license_name and guide.photo.license_url %} · <a href="{{ guide.photo.license_url }}" target="_blank" rel="noopener noreferrer">{{ guide.photo.license_name }}</a>{% endif %}
+        </span>
+        {% else %}
+        <span class="guide-photo-credit">Illustrative reference image — not a confirmed project facility.</span>
+        {% endif %}
+      </figcaption>
+    </figure>
+  </section>
+
+  <nav class="process-guide-journey{% if journey|length == 2 %} is-topic-journey{% endif %}" aria-label="{{ journey_label }}">
+    {% for item in journey %}
+    <a class="process-guide-journey-item{% if item.number == guide.number %} is-current{% endif %}" href="{{ item.url }}"{% if item.number == guide.number %} aria-current="step"{% endif %}>
+      <span>{{ item.number_label }} {{ item.number }}</span>
+      <strong>{{ item.title }}</strong>
+      <i aria-hidden="true">↗</i>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <section class="process-guide-learning" aria-labelledby="guide-learning-title">
+    <div class="process-guide-learning-intro">
+      <p class="eyebrow">{% if guide.number_label == 'TOPIC' %}KEY IDEAS{% else %}THE PROCESS{% endif %}</p>
+      <h2 id="guide-learning-title">{% if guide.number_label == 'TOPIC' %}What should you know?{% else %}What happens at this stage?{% endif %}</h2>
+      <p>{{ guide.overview }}</p>
+    </div>
+    <div class="process-guide-action-grid">
+      {% for action in guide.actions %}
+      <article class="process-guide-action glass-card">
+        <span class="process-guide-action-number">{{ forloop.counter|stringformat:"02d" }}</span>
+        <div>
+          <h3>{{ action.title }}</h3>
+          <p>{{ action.body }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if guide.buyer_question %}
+  <aside class="process-guide-buyer-question">
+    <span>ASK THE BUYER</span>
+    <p>“{{ guide.buyer_question }}”</p>
+  </aside>
+  {% endif %}
+
+  <div class="process-guide-practical">
+    <aside class="process-guide-field-note">
+      <span class="guide-note-label">GHANA FIELD NOTE</span>
+      <h2>Make the next step easier.</h2>
+      <p>{{ guide.field_tip }}</p>
+    </aside>
+    <aside class="process-guide-safety">
+      <span class="guide-note-label">SAFETY FIRST</span>
+      <h2>People come before material.</h2>
+      <p>{{ guide.safety }}</p>
+    </aside>
+  </div>
+
+  <section class="process-guide-checklist glass-card" aria-labelledby="guide-checklist-title">
+    <div>
+      <p class="eyebrow">BEFORE MOVING ON</p>
+      <h2 id="guide-checklist-title">Stage-ready checklist</h2>
+      <p>Use these prompts to keep the work clear and consistent. Follow your buyer’s current specification and trained site guidance.</p>
+    </div>
+    <ul>
+      {% for item in guide.checklist %}
+      <li><span aria-hidden="true">✓</span>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <p class="process-guide-disclaimer">General learning resource, not equipment training or official regulatory advice. This proposed workflow does not confirm current Obibininortey operations, equipment, capacity, or buyer agreements. Follow applicable Ghanaian safety and environmental requirements.</p>
+
+  <nav class="process-guide-pagination" aria-label="Related learning guides">
+    <a class="process-guide-page-link" href="{{ previous_guide.url }}">
+      <span>← PREVIOUS</span><strong>{{ previous_guide.title }}</strong>
+    </a>
+    <a class="process-guide-all" href="{% url 'production' %}">Production overview</a>
+    <a class="process-guide-page-link next" href="{{ next_guide.url }}">
+      <span>NEXT →</span><strong>{{ next_guide.title }}</strong>
+    </a>
+  </nav>
+</div>
+{% endblock %}

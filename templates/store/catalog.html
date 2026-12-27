@@ -1,0 +1,45 @@
+{% extends 'store/base.html' %}
+{% block title %}The Store — Obibininortey Production{% endblock %}
+{% block content %}
+<section class="catalog-hero glass-card">
+  <p class="eyebrow">The Obibininortey store · Ghana</p>
+  <h1>Shop with a<br><span>circular mindset.</span></h1>
+  <p>Browse available products and send an order enquiry. We’ll confirm stock, payment, and delivery with you before anything is finalized.</p>
+</section>
+<section class="catalog-section">
+  <div class="catalog-heading">
+    <div><p class="eyebrow">The collection</p><h2>Available now</h2></div>
+    <span>{{ products|length }} product{{ products|length|pluralize }}</span>
+  </div>
+  {% if products %}
+  <div class="product-grid">
+    {% for product in products %}
+    <article class="product-card glass-card">
+      <a class="product-photo" href="{{ product.get_absolute_url }}">
+        <img src="{{ product.image.url }}" alt="{{ product.image_alt|default:product.name }}" loading="lazy">
+        {% if product.category %}<span class="product-category">{{ product.category }}</span>{% endif %}
+      </a>
+      <div class="product-card-info">
+        <a href="{{ product.get_absolute_url }}"><h3>{{ product.name }}</h3></a>
+        <p>{{ product.short_description }}</p>
+        <div class="product-card-bottom">
+          <strong>GH¢{{ product.price|floatformat:2 }}</strong>
+          <form method="post" action="{% url 'store:add_to_cart' product.id %}">
+            {% csrf_token %}<input type="hidden" name="quantity" value="1">
+            <button type="submit" aria-label="Add {{ product.name }} to basket">Add <span aria-hidden="true">+</span></button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="store-empty glass-card">
+    <span class="store-empty-icon" aria-hidden="true">✳</span>
+    <div><h3>The first collection is being prepared.</h3><p>We haven’t published product listings or prices yet. New products will appear here once added by the store team.</p></div>
+    <a class="button button-dark" href="{% url 'home' %}#contact">Ask us a question <span aria-hidden="true">↗</span></a>
+  </div>
+  {% endif %}
+  <p class="store-terms">Order enquiries do not take payment. Availability, payment method, and delivery or pickup are confirmed by our team.</p>
+</section>
+{% endblock %}
